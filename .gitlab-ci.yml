@@ -1,0 +1,13 @@
+stages:
+  - security
+
+zap_scan:
+  stage: security
+  image: ghcr.io/zaproxy/zaproxy:stable
+
+  script:
+    - zap-baseline.py -t http://example.com -r report.html
+
+  artifacts:
+    paths:
+      - report.html
